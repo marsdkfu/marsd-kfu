@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% set page_title="تحديث بيانات الموظف" %}{% block content %}
+<form method="post" class="card">
+<div class="row3"><div><label>الاسم</label><input name="name" value="{{e.name}}" required></div><div><label>الإدارة</label><select name="department_id"><option value="">—</option>{% for d in departments %}<option value="{{d.id}}" {% if e.department_id==d.id %}selected{% endif %}>{{d.name}}</option>{% endfor %}</select></div><div><label>الجنس</label><select name="gender"><option {% if e.gender=='ذكر' %}selected{% endif %}>ذكر</option><option {% if e.gender=='أنثى' %}selected{% endif %}>أنثى</option></select></div></div>
+<div class="row3"><div><label>الجنسية</label><input name="nationality" value="{{e.nationality or ''}}" placeholder="مثال: سعودي"></div><div><label>تاريخ الميلاد</label><input type="date" name="birth_date" value="{{e.birth_date or ''}}"></div><div><label>العمر الحالي</label><input value="{% if e.age is not none %}{{e.age}} سنة{% else %}يُحتسب بعد إدخال تاريخ الميلاد{% endif %}" disabled></div></div>
+<div class="row"><div><label>الفئة الوظيفية</label><input name="job_category" value="{{e.job_category or ''}}"></div><div><label>المسمى الوظيفي</label><input name="job_title" value="{{e.job_title or ''}}"></div></div><br>
+<button class="btn gold">حفظ التحديث</button>
+</form>
+{% endblock %}

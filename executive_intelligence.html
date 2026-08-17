@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% set page_title="مركز ذكاء القرار" %}{% set page_sub="نبض المنظمة • الإنذار المبكر • فرص التميز • القرارات التي تحتاج تدخلًا" %}{% block content %}
+<div class="grid">
+<div class="card kpi"><div class="muted">الملاحظات</div><div class="n">{{pulse.observations}}</div></div>
+<div class="card kpi"><div class="muted">المزايا</div><div class="n">{{pulse.positives}}</div></div>
+<div class="card kpi"><div class="muted">المشكلات</div><div class="n">{{pulse.problems}}</div></div>
+<div class="card kpi"><div class="muted">تنتظر التصنيف</div><div class="n">{{pulse.unclassified}}</div></div>
+<div class="card kpi"><div class="muted">عالية الأولوية</div><div class="n">{{pulse.high}}</div></div>
+<div class="card kpi"><div class="muted">متأخرة</div><div class="n">{{pulse.overdue}}</div></div>
+<div class="card kpi"><div class="muted">فرص تعميم</div><div class="n">{{pulse.generalizable}}</div></div>
+<div class="card kpi"><div class="muted">قرارات قيد المتابعة</div><div class="n">{{pulse.pending_decisions}}</div></div>
+<div class="card full"><h3>خريطة حرارة الموارد البشرية</h3><table><tr><th>الإدارة</th><th>الموظفون</th><th>المزايا</th><th>المشكلات</th><th>عالية الأولوية</th><th>معدل المشكلات/100 موظف</th><th>الاتجاه</th></tr>
+{% for d in depts %}<tr><td>{{d.name}}</td><td>{{d.employees}}</td><td>{{d.positives or 0}}</td><td>{{d.problems or 0}}</td><td>{{d.high_cases or 0}}</td><td>{% if d.employees %}{{"%.1f"|format((d.problems or 0)*100/d.employees)}}{% else %}—{% endif %}</td><td>{% if (d.high_cases or 0)>0 %}يحتاج متابعة{% elif (d.positives or 0)>(d.problems or 0) %}إيجابي{% else %}مستقر{% endif %}</td></tr>{% endfor %}</table></div>
+</div>{% endblock %}

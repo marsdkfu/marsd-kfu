@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% set page_title="استيراد Excel" %}{% block content %}
+<form method="post" enctype="multipart/form-data" class="card"><p>يدعم استيراد ورقة <b>الموظفون</b> من ملف Excel الحالي. في حال وجود عمود «الجنس» سيتم استيراده تلقائيًا.</p><input type="file" name="file" accept=".xlsx" required><br><br><button class="btn gold">استيراد البيانات</button></form>{% endblock %}

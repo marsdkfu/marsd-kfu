@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% set page_title="مركز جودة البيانات" %}{% block content %}<div class="grid">{% for c in checks %}<div class="card w6"><div class="n">{{c[1]}}</div><h3>{{c[0]}}</h3><p class="muted">{{c[2]}}</p></div>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% set page_title="الحالات والمشكلات" %}{% block content %}
+<div style="margin-bottom:12px"><a class="btn gold" href="{{url_for('new_case')}}">+ تسجيل حالة جديدة</a></div>
+<div class="card"><table><tr><th>#</th><th>النطاق</th><th>الموظف</th><th>الإدارة</th><th>المشكلة</th><th>الأولوية</th><th>الحالة</th><th>المهلة</th></tr>
+{% for r in rows %}<tr><td><a href="{{url_for('case_detail',case_id=r.id)}}">HR-{{"%05d"|format(r.id)}}</a></td><td>{{r.target_type}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.department_name or "-"}}</td><td>{{r.problem_name}}</td><td>{{r.priority}}</td><td>{{r.status}}</td><td>{{r.due_date or "-"}}</td></tr>{% endfor %}
+</table></div>{% endblock %}

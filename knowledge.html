@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% set page_title="مكتبة الحلول والممارسات الناجحة" %}{% block content %}
+<div class="grid"><div class="card w6"><h3>ممارسات إيجابية قابلة للتعميم</h3><table><tr><th>الممارسة</th><th>الفئة</th><th>الإدارة</th><th>الأثر</th></tr>{% for r in positives %}<tr><td>{{r.title}}</td><td>{{r.category}}</td><td>{{r.department or "-"}}</td><td>{{r.impact_level}}</td></tr>{% endfor %}</table></div>
+<div class="card w6"><h3>المشكلات والحلول المتراكمة</h3><table><tr><th>المشكلة</th><th>الحل</th><th>مرات الاستخدام</th></tr>{% for r in problems %}<tr><td>{{r.problem}}</td><td>{{r.solution}}</td><td>{{r.uses}}</td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% set page_title="تسجيل ملاحظة جديدة" %}{% set page_sub="إدخال محايد؛ يقوم الأدمن بتصنيفها لاحقًا إلى ميزة أو مشكلة." %}{% block content %}
+<form method="post" class="card">
+<div class="row3"><div><label>مستوى الملاحظة</label><select name="target_type"><option>موظف</option><option>مجموعة موظفين</option><option>فئة وظيفية</option><option>قسم</option><option>إدارة</option><option>مؤسسي</option></select></div>
+<div><label>الموظف (اختياري)</label><select name="employee_id"><option value="">—</option>{% for e in employees %}<option value="{{e.id}}">{{e.name}} — {{e.dept}}</option>{% endfor %}</select></div>
+<div><label>الإدارة (اختياري)</label><select name="department_id"><option value="">—</option>{% for d in departments %}<option value="{{d.id}}">{{d.name}}</option>{% endfor %}</select></div></div>
+<div class="row3"><div><label>عنوان الملاحظة</label><input name="title" required></div><div><label>تاريخ الرصد</label><input type="date" name="observed_at"></div><div><label>المصدر</label><input name="source" placeholder="مشرف، تقرير، زيارة، مبادرة..."></div></div>
+<label>وصف الملاحظة</label><textarea name="description" rows="6" required></textarea><br><button class="btn gold">حفظ وإرسال للتصنيف</button>
+</form>{% endblock %}

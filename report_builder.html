@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% set page_title="منشئ التقارير المتقدم" %}{% set page_sub="كوّن التقرير حسب الإدارة والفئة والجنس والجنسية والعمر ونوع الملاحظة والمشكلة والميزة والفترة." %}{% block content %}
+<form method="get" class="card">
+<div class="row3">
+<div><label>الإدارة</label><select name="department"><option>الكل</option>{% for x in departments %}<option {% if filters.department==x.name %}selected{% endif %}>{{x.name}}</option>{% endfor %}</select></div>
+<div><label>الجنس</label><select name="gender"><option>الكل</option><option {% if filters.gender=='ذكر' %}selected{% endif %}>ذكر</option><option {% if filters.gender=='أنثى' %}selected{% endif %}>أنثى</option></select></div>
+<div><label>الجنسية</label><select name="nationality"><option>الكل</option>{% for x in nationalities %}<option {% if filters.nationality==x.nationality %}selected{% endif %}>{{x.nationality}}</option>{% endfor %}</select></div>
+</div>
+<div class="row3">
+<div><label>الفئة الوظيفية</label><select name="job_category"><option>الكل</option>{% for x in job_categories %}<option {% if filters.job_category==x.job_category %}selected{% endif %}>{{x.job_category}}</option>{% endfor %}</select></div>
+<div><label>العمر من</label><input type="number" min="15" max="100" name="age_min" value="{{filters.age_min}}"></div>
+<div><label>العمر إلى</label><input type="number" min="15" max="100" name="age_max" value="{{filters.age_max}}"></div>
+</div>
+<div class="row3">
+<div><label>نوع الملاحظة</label><select name="record_type"><option>الكل</option><option {% if filters.record_type=='ميزة' %}selected{% endif %}>ميزة</option><option {% if filters.record_type=='مشكلة' %}selected{% endif %}>مشكلة</option></select></div>
+<div><label>فئة الميزة</label><select name="positive_category"><option>الكل</option>{% for x in positive_categories %}<option {% if filters.positive_category==x.name %}selected{% endif %}>{{x.name}}</option>{% endfor %}</select></div>
+<div><label>المشكلة</label><select name="problem"><option>الكل</option>{% for x in problems %}<option {% if filters.problem==x.name %}selected{% endif %}>{{x.name}}</option>{% endfor %}</select></div>
+</div>
+<div class="row3">
+<div><label>حالة المعالجة</label><select name="status"><option>الكل</option>{% for x in statuses %}<option {% if filters.status==x.status %}selected{% endif %}>{{x.status}}</option>{% endfor %}</select></div>
+<div><label>من تاريخ</label><input type="date" name="date_from" value="{{filters.date_from}}"></div><div><label>إلى تاريخ</label><input type="date" name="date_to" value="{{filters.date_to}}"></div>
+</div><br><button class="btn gold">إنشاء التقرير</button> <a class="btn" href="{{url_for('report_builder')}}">إعادة ضبط</a>
+</form><br>
+
+<div class="grid"><div class="card kpi"><div class="muted">الملاحظات</div><div class="n">{{summary.observations}}</div></div><div class="card kpi"><div class="muted">المزايا</div><div class="n">{{summary.positives}}</div></div><div class="card kpi"><div class="muted">المشكلات المصنفة</div><div class="n">{{summary.problems}}</div></div><div class="card kpi"><div class="muted">حالات عالية الأولوية</div><div class="n">{{summary.high}}</div></div></div><br>
+
+<div class="card"><h3>الملاحظات المطابقة</h3><table><tr><th>الملاحظة</th><th>النوع</th><th>الموظف</th><th>الجنس</th><th>الجنسية</th><th>العمر</th><th>الفئة</th><th>الإدارة</th><th>فئة الميزة</th></tr>{% for r in observations %}<tr><td>{{r.title}}</td><td>{{r.record_type or "غير مصنفة"}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.gender or "-"}}</td><td>{{r.nationality or "-"}}</td><td>{% if r.age is not none %}{{r.age}}{% else %}—{% endif %}</td><td>{{r.job_category or "-"}}</td><td>{{r.department_name or "-"}}</td><td>{{r.positive_category or "-"}}</td></tr>{% endfor %}</table></div><br>
+
+<div class="card"><h3>حالات المشكلات المطابقة</h3><table><tr><th>#</th><th>المشكلة</th><th>الموظف</th><th>الجنس</th><th>الجنسية</th><th>العمر</th><th>الإدارة</th><th>الأولوية</th><th>الحالة</th></tr>{% for r in cases %}<tr><td>HR-{{"%05d"|format(r.id)}}</td><td>{{r.problem_name}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.gender or "-"}}</td><td>{{r.nationality or "-"}}</td><td>{% if r.age is not none %}{{r.age}}{% else %}—{% endif %}</td><td>{{r.department_name or "-"}}</td><td>{{r.priority}}</td><td>{{r.status}}</td></tr>{% endfor %}</table></div>
+{% endblock %}

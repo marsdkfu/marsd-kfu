@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% set page_title="تسجيل حالة جديدة" %}{% block content %}
+<form method="post" class="card">
+<div class="row3">
+<div><label>مستوى الحالة</label><select name="target_type"><option>موظف</option><option>مجموعة موظفين</option><option>فئة وظيفية</option><option>قسم</option><option>إدارة</option><option>مؤسسي</option></select></div>
+<div><label>الموظف (اختياري)</label><select name="employee_id"><option value="">—</option>{% for e in employees %}<option value="{{e.id}}">{{e.name}} — {{e.dept}}</option>{% endfor %}</select></div>
+<div><label>الإدارة (اختياري)</label><select name="department_id"><option value="">—</option>{% for d in departments %}<option value="{{d.id}}">{{d.name}}</option>{% endfor %}</select></div>
+</div>
+<div class="row3">
+<div><label>المشكلة</label><select name="problem_id" required>{% for p in problems %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}</select></div>
+<div><label>الأولوية</label><select name="priority"><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select></div>
+<div><label>المهلة</label><input type="date" name="due_date"></div>
+</div>
+<label>وصف الحالة</label><textarea name="description" rows="5" required></textarea><br><button class="btn gold">إنشاء الحالة</button>
+</form>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% set page_title="الملاحظات" %}{% block content %}
+<div style="margin-bottom:12px"><a class="btn gold" href="{{url_for('new_observation')}}">+ ملاحظة جديدة</a></div>
+<form class="card" method="get"><div class="row"><div><label>حالة التصنيف</label><select name="status"><option>الكل</option><option {% if status=='غير مصنفة' %}selected{% endif %}>غير مصنفة</option><option {% if status=='مصنفة' %}selected{% endif %}>مصنفة</option></select></div>
+<div><label>نوع السجل</label><select name="type"><option>الكل</option><option {% if rtype=='ميزة' %}selected{% endif %}>ميزة</option><option {% if rtype=='مشكلة' %}selected{% endif %}>مشكلة</option></select></div></div><br><button class="btn">تطبيق</button></form><br>
+<div class="card"><table><tr><th>#</th><th>العنوان</th><th>النطاق</th><th>الموظف</th><th>الإدارة</th><th>الجنس</th><th>التصنيف</th><th>النوع</th><th>المُدخل</th></tr>
+{% for r in rows %}<tr><td><a href="{{url_for('observation_detail',observation_id=r.id)}}">OBS-{{"%05d"|format(r.id)}}</a></td><td>{{r.title}}</td><td>{{r.target_type}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.department_name or "-"}}</td><td>{{r.gender or "-"}}</td><td>{{r.classification_status}}</td><td>{{r.record_type or "—"}}</td><td>{{r.creator_name}}</td></tr>{% endfor %}
+</table></div>{% endblock %}

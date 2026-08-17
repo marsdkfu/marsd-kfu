@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% set page_title="لوحة القيادة التنفيذية" %}{% block content %}
+<div class="grid">
+<div class="card kpi"><div class="muted">إجمالي الملاحظات</div><div class="n">{{observations_total}}</div></div>
+<div class="card kpi"><div class="muted">غير مصنفة</div><div class="n">{{unclassified}}</div><a href="{{url_for('observations',status='غير مصنفة')}}">مراجعة</a></div>
+<div class="card kpi"><div class="muted">المزايا والعوامل الإيجابية</div><div class="n">{{positives_total}}</div></div>
+<div class="card kpi"><div class="muted">المشكلات المسجلة</div><div class="n">{{total}}</div></div>
+<div class="card kpi"><div class="muted">إجمالي الحالات</div><div class="n">{{total}}</div></div>
+<div class="card kpi"><div class="muted">الحالات المفتوحة</div><div class="n">{{open_cases}}</div></div>
+<div class="card kpi"><div class="muted">عالية الأولوية</div><div class="n">{{high}}</div></div>
+<div class="card kpi"><div class="muted">قرارات تنتظر الاعتماد</div><div class="n">{{pending_decisions}}</div></div>
+<div class="card w8"><h3>أكثر المشكلات تكرارًا</h3><table><tr><th>المشكلة</th><th>عدد الحالات</th></tr>{% for r in top_problems %}<tr><td>{{r.name}}</td><td>{{r.n}}</td></tr>{% endfor %}</table></div>
+<div class="card w4"><h3>التنبيهات</h3>{% for a in alerts %}<div style="padding:10px;border-right:4px solid #c99a3d;background:#fafafa;margin-bottom:8px"><b>{{a.title}}</b><div class="muted">{{a.details}}</div></div>{% endfor %}</div>
+<div class="card full"><h3>صحة الإدارات</h3><table><tr><th>الإدارة</th><th>الحالات</th><th>عالية</th><th>مؤشر الصحة</th></tr>{% for d in dept_health %}<tr><td>{{d.name}}</td><td>{{d.cases_count}}</td><td>{{d.high_count or 0}}</td><td>{{d.health or 100}}</td></tr>{% endfor %}</table></div>
+</div>{% endblock %}

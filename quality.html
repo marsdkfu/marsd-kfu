@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% set page_title="مركز جودة القرار" %}{% block content %}
+<div class="grid"><div class="card kpi"><div class="muted">متوسط زمن المعالجة</div><div class="n">{{avg_resolution}}</div><div>يوم</div></div>
+<div class="card kpi"><div class="muted">إعادة فتح الحالات</div><div class="n">{{reopened}}</div></div>
+<div class="card kpi"><div class="muted">إجمالي الحالات</div><div class="n">{{total}}</div></div>
+<div class="card kpi"><div class="muted">نسبة نجاح الحلول المقاسة</div><div class="n">{{success_rate}}%</div></div></div>{% endblock %}

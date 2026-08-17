@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% set page_title="اعتماد القرارات" %}{% block content %}
+<div class="card"><table><tr><th>القرار</th><th>الحالة</th><th>الموظف</th><th>المشكلة</th><th>المنشئ</th><th>الوضع</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.title}}</td><td>HR-{{"%05d"|format(r.case_no)}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.problem_name}}</td><td>{{r.creator_name}}</td><td>{{r.status}}</td><td>{% if r.status=='بانتظار الاعتماد' and session.get('role') in ['مدير النظام','الموارد البشرية'] %}<form method="post" action="{{url_for('approve_decision',decision_id=r.id)}}"><button class="btn gold">اعتماد</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>{% endblock %}

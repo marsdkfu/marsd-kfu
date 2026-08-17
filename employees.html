@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% set page_title="دليل الموظفين" %}{% set page_sub="بيانات الموظفين والتصنيفات الديموغرافية مع احتساب العمر تلقائيًا." %}{% block content %}
+<div class="card"><table><tr><th>الموظف</th><th>الإدارة</th><th>الجنس</th><th>الجنسية</th><th>تاريخ الميلاد</th><th>العمر</th><th>الفئة الوظيفية</th><th>360°</th><th>تعديل</th></tr>
+{% for r in rows %}<tr><td>{{r.name}}</td><td>{{r.department_name or "-"}}</td><td>{{r.gender or "-"}}</td><td>{{r.nationality or "-"}}</td><td>{{r.birth_date or "-"}}</td><td>{% if r.age is not none %}{{r.age}} سنة{% else %}—{% endif %}</td><td>{{r.job_category or "-"}}</td><td><a href="{{url_for('employee_360',employee_id=r.id)}}">عرض</a></td><td>{% if session.get('role') in ['مدير النظام','الموارد البشرية'] %}<a href="{{url_for('edit_employee',employee_id=r.id)}}">تعديل</a>{% else %}—{% endif %}</td></tr>{% endfor %}
+</table></div>
+<p class="muted">العمر لا يُخزّن كحقل مستقل؛ يتم احتسابه تلقائيًا في كل مرة من تاريخ الميلاد، لذلك يتحدث مع مرور الزمن دون تعديل يدوي.</p>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% set page_title="المهام والمتابعة" %}{% block content %}
+<div class="card"><table><tr><th>المهمة</th><th>الحالة</th><th>الموظف</th><th>المشكلة</th><th>المسؤول</th><th>المهلة</th><th>الأولوية</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.title}}</td><td>{{r.status}}</td><td>{{r.employee_name or "-"}}</td><td>{{r.problem_name}}</td><td>{{r.owner_name}}</td><td>{{r.due_date}}</td><td>{{r.priority}}</td><td>{% if r.status!='مكتملة' %}<form method="post" action="{{url_for('close_task',task_id=r.id)}}"><button class="btn">إكمال</button></form>{% endif %}</td></tr>{% endfor %}
+</table></div>{% endblock %}

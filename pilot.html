@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% set page_title="مركز تجربة مرصد كفو v7" %}{% set page_sub="مسار موحد لتجربة النظام من الإدخال حتى دعم القرار." %}{% block content %}
+<div class="grid">
+<div class="card kpi"><div class="muted">الموظفون</div><div class="n">{{counts.employees}}</div></div>
+<div class="card kpi"><div class="muted">الملاحظات</div><div class="n">{{counts.observations}}</div></div>
+<div class="card kpi"><div class="muted">المزايا</div><div class="n">{{counts.positives}}</div></div>
+<div class="card kpi"><div class="muted">المشكلات</div><div class="n">{{counts.problems}}</div></div>
+<div class="card full"><h3>رحلة التجربة المقترحة</h3>
+<ol style="line-height:2.2">
+<li>افتح <a href="{{url_for('employees_directory')}}">دليل الموظفين</a> وتحقق من الجنسية وتاريخ الميلاد والعمر التلقائي.</li>
+<li>سجل <a href="{{url_for('new_observation')}}">ملاحظة جديدة</a> بدون تحديد نوعها.</li>
+<li>من <a href="{{url_for('observations',status='غير مصنفة')}}">الملاحظات غير المصنفة</a> صنفها كميزة أو مشكلة بصلاحية الأدمن.</li>
+<li>راجع <a href="{{url_for('excellence_dashboard')}}">مرصد التميز</a> و<a href="{{url_for('early_warning')}}">الإنذار المبكر</a>.</li>
+<li>افتح <a href="{{url_for('kafu_index')}}">مؤشر كفو</a> وبطاقات 360° للإدارات.</li>
+<li>استخدم <a href="{{url_for('report_builder')}}">منشئ التقارير المتقدم</a> للتصفية حسب الإدارة والجنس والجنسية والعمر والفئة والفترة.</li>
+<li>راجع <a href="{{url_for('recommendations')}}">توصيات القرار</a> ثم <a href="{{url_for('decisions')}}">القرارات وقياس الأثر</a> والسيناريوهات.</li>
+<li>اختم بـ <a href="{{url_for('executive_brief')}}">الموجز التنفيذي</a> و<a href="{{url_for('data_quality')}}">جودة البيانات</a>.</li>
+</ol></div>
+<div class="card w6"><h3>بيانات جاهزة للتجربة</h3><p>حالات: {{counts.cases}} • قرارات: {{counts.decisions}} • سيناريوهات: {{counts.scenarios}} • غير مصنفة: {{counts.unclassified}}</p></div>
+<div class="card w6"><h3>حسابات التجربة</h3><p><b>essa</b> — مدير النظام<br><b>admin2</b> — مدير نظام مساعد<br><b>hr</b> — الموارد البشرية<br><b>analyst</b> — محلل</p><p class="muted">كلمة المرور التجريبية لجميع الحسابات: 123456. غيّرها قبل أي استخدام غير تجريبي.</p></div>
+</div>{% endblock %}
